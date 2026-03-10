@@ -1,0 +1,1 @@
+Two-player Connect 4 game built with HTML, CSS, and JavaScript for Modern Web Class. Players take turns dropping colored pieces into a 7x6 grid. First to get four in a row in any way wins. 

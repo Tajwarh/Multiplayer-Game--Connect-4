@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Connect 4 (Multiplayer)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <h1>Connect 4</h1>
+    <p class="sub">Two-player game by Tajwar Hoque - Modern Web class project</p>
+  </header>
+
+  <main class="wrap">
+    <section class="panel">
+      <div style="background: #1e2a3a; padding: 10px; border-radius: 8px; margin-bottom: 15px;">
+        <h4 style="margin: 0 0 8px 0; color: white; font-size: 14px;">Choose Colors:</h4>
+        <div style="display: flex; gap: 10px; align-items: center;">
+          <label style="color: #ccc;">P1 <input type="color" id="p1color" value="#f59e0b" style="width: 40px;"></label>
+          <label style="color: #ccc;">P2 <input type="color" id="p2color" value="#60a5fa" style="width: 40px;"></label>
+          <button id="applyColors" style="background: #3a4a5a; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer;">Apply</button>
+        </div>
+      </div>
+
+      <div id="status" class="status" aria-live="polite">Player 1's turn</div>
+
+      <div class="controls">
+        <button id="resetBtn" type="button">Restart</button>
+        <label class="toggle">
+          <input id="showHints" type="checkbox" checked />
+          <span>Highlight column on hover</span>
+        </label>
+      </div>
+
+      <div class="help">
+        <div><b>Controls:</b> Click a column, or press keys <b>1–3</b> to drop.</div>
+        <div><b>Win:</b> Connect 4 pieces in a row (horizontal, vertical, or diagonal).</div>
+      </div>
+    </section>
+
+    <section class="game">
+      <div id="board" class="board" role="grid" aria-label="Connect 4 board"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <small>Simple Multiplayer Game for Modern Web Technologies assignment.</small>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    // simple color picker for players to choose their own colors
+    document.getElementById('applyColors').addEventListener('click', function() {
+      document.documentElement.style.setProperty('--p1', document.getElementById('p1color').value);
+      document.documentElement.style.setProperty('--p2', document.getElementById('p2color').value);
+    });
+  </script>
+</body>
+</html>
